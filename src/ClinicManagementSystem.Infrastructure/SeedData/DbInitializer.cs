@@ -81,13 +81,13 @@ public static class DbInitializer
         // 3. Seed Role Permissions
         await SeedRolePermissionsAsync(context);
         await SeedDoctorSchedulesAsync(context);
-        await SeedHipaaAuditLogsAsync(context);
         await SeedAlicePatientAndRecordsAsync(context);
         await SeedFinanceDataAsync(context);
         await SeedLaboratorySuiteAsync(context);
         await SeedRadiologySuiteAsync(context);
         await SeedAllPatientComprehensiveRecordsAsync(context);
         await SeedMultiDoctorAppointmentsAsync(context);
+        await SeedHipaaAuditLogsAsync(context);
     }
 
     private static async Task SeedRolePermissionsAsync(ClinicDbContext context)
@@ -409,7 +409,10 @@ public static class DbInitializer
 
         // Resolve up to 3 real patients for realistic seed records
         var patients = await context.Patients.Take(3).ToListAsync();
-        var p1Id = patients.Count > 0 ? patients[0].Id : Guid.NewGuid();
+        if (patients.Count == 0)
+            return;
+
+        var p1Id = patients[0].Id;
         var p2Id = patients.Count > 1 ? patients[1].Id : p1Id;
         var p3Id = patients.Count > 2 ? patients[2].Id : p1Id;
 
