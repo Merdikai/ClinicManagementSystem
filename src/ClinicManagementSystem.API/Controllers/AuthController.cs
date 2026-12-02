@@ -206,13 +206,16 @@ public class AuthController : ControllerBase
 
     private void SetAuthCookies(string refreshToken)
     {
+        var isHttps = Request.IsHttps;
+        var sameSite = isHttps ? SameSiteMode.None : SameSiteMode.Lax;
+
         if (!string.IsNullOrWhiteSpace(refreshToken))
         {
             Response.Cookies.Append(RefreshTokenCookieName, refreshToken, new CookieOptions
             {
                 HttpOnly = true,
-                Secure = Request.IsHttps,
-                SameSite = SameSiteMode.Lax,
+                Secure = isHttps,
+                SameSite = sameSite,
                 Path = "/api",
                 Expires = DateTimeOffset.UtcNow.AddDays(_jwtOptions.RefreshTokenExpiryDays),
                 IsEssential = true
@@ -224,14 +227,16 @@ public class AuthController : ControllerBase
 
     private void IssueXsrfCookie()
     {
+        var isHttps = Request.IsHttps;
+        var sameSite = isHttps ? SameSiteMode.None : SameSiteMode.Lax;
         var tokens = _antiforgery.GetAndStoreTokens(HttpContext);
         if (!string.IsNullOrWhiteSpace(tokens.RequestToken))
         {
             Response.Cookies.Append(XsrfCookieName, tokens.RequestToken, new CookieOptions
             {
                 HttpOnly = false,
-                Secure = Request.IsHttps,
-                SameSite = SameSiteMode.Lax,
+                Secure = isHttps,
+                SameSite = sameSite,
                 Path = "/",
                 IsEssential = true
             });
@@ -240,7 +245,20 @@ public class AuthController : ControllerBase
 
     private void ClearAuthCookies()
     {
-        Response.Cookies.Delete(RefreshTokenCookieName, new CookieOptions { Path = "/api" });
-        Response.Cookies.Delete(XsrfCookieName, new CookieOptions { Path = "/" });
+        var isHttps = Request.IsHttps;
+        var sameSite = isHttps ? SameSiteMode.None : SameSiteMode.Lax;
+
+        Response.Cookies.Delete(RefreshTokenCookieName, new CookieOptions
+        {
+            Path = "/api",
+            Secure = isHttps,
+            SameSite = sameSite
+        });
+        Response.Cookies.Delete(XsrfCookieName, new CookieOptions
+        {
+            Path = "/",
+            Secure = isHttps,
+            SameSite = sameSite
+        });
     }
 }
