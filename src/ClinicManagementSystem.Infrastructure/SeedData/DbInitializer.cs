@@ -2077,7 +2077,7 @@ public static class DbInitializer
             var labInvoice1 = new Invoice
             {
                 Id = Guid.NewGuid(),
-                InvoiceNumber = $"INV-LAB-{DateTime.UtcNow:yyyyMMdd}-1042",
+                InvoiceNumber = $"INV-LAB-{DateTime.UtcNow:yyMMdd}-1042",
                 PatientId = patient.Id,
                 IssueDate = DateTime.UtcNow.AddDays(-1),
                 DueDate = DateTime.UtcNow.AddDays(14),
@@ -2103,7 +2103,7 @@ public static class DbInitializer
             var labInvoice2 = new Invoice
             {
                 Id = Guid.NewGuid(),
-                InvoiceNumber = $"INV-LAB-{DateTime.UtcNow:yyyyMMdd}-1043",
+                InvoiceNumber = $"INV-LAB-{DateTime.UtcNow:yyMMdd}-1043",
                 PatientId = patient.Id,
                 IssueDate = DateTime.UtcNow.AddDays(-3),
                 DueDate = DateTime.UtcNow.AddDays(12),
@@ -2431,7 +2431,7 @@ public static class DbInitializer
             var radInvoice1 = new Invoice
             {
                 Id = Guid.NewGuid(),
-                InvoiceNumber = $"INV-RAD-{DateTime.UtcNow:yyyyMMdd}-2001",
+                InvoiceNumber = $"INV-RAD-{DateTime.UtcNow:yyMMdd}-2001",
                 PatientId = targetPatient.Id,
                 IssueDate = DateTime.UtcNow.AddDays(-2),
                 DueDate = DateTime.UtcNow.AddDays(14),
@@ -2468,7 +2468,7 @@ public static class DbInitializer
             var radInvoice2 = new Invoice
             {
                 Id = Guid.NewGuid(),
-                InvoiceNumber = $"INV-RAD-{DateTime.UtcNow:yyyyMMdd}-2002",
+                InvoiceNumber = $"INV-RAD-{DateTime.UtcNow:yyMMdd}-2002",
                 PatientId = targetPatient.Id,
                 IssueDate = DateTime.UtcNow.AddDays(-1),
                 DueDate = DateTime.UtcNow.AddDays(30),
