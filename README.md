@@ -48,6 +48,11 @@
 - **Zero-Latency SignalR WebSockets:** Instantaneous real-time broadcasts for triage queue progression, critical lab alerts, urgent stat radiology studies, and cashier billing notices.
 - **Enterprise Security & PBAC:** Granular policy-based access control safeguarding 9 discrete healthcare roles with full HIPAA audit trails.
 
+### Live Cloud Deployment
+- **API & SignalR Hub:** [clinic-management-api-kitk.onrender.com](https://clinic-management-api-kitk.onrender.com) (Docker on Render)
+- **Database:** Neon Serverless PostgreSQL 17 (automated EF Core migrations & idempotent seeding on startup)
+- **Web Client:** [clinic-management-lake-eight.vercel.app](https://clinic-management-lake-eight.vercel.app) (Angular 22 on Vercel)
+
 ---
 
 ## 🖥️ Visual UI & 9-Role Cockpit Showcase
