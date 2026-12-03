@@ -11,6 +11,8 @@
 [![JWT Auth](https://img.shields.io/badge/JWT-Authentication-black?style=for-the-badge&logo=jsonwebtokens)](https://jwt.io/)
 [![Automated Tests](https://img.shields.io/badge/Tests-80%2F80%20Passing-brightgreen?style=for-the-badge&logo=checkmarx)](tests/)
 [![HIPAA Compliance](https://img.shields.io/badge/Security-HIPAA%20Ready-0288d1?style=for-the-badge)](https://www.hhs.gov/hipaa/)
+[![Live on Render](https://img.shields.io/badge/Deploy-Render%20Docker-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://clinic-management-api-kitk.onrender.com)
+[![Neon PostgreSQL](https://img.shields.io/badge/Database-Neon%20Postgres-00E599?style=for-the-badge&logo=postgresql&logoColor=black)](https://neon.tech/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 <p align="center">

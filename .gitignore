@@ -129,9 +129,12 @@ logs/
 *.log
 
 # ==========================================
-# 10. Containerization & Docker
+# 10. Containerization, Cloud & Publish
 # ==========================================
 .docker/
+.render/
+publish/
+*.publishsettings
 docker-compose.override.yml
 
 # ==========================================
