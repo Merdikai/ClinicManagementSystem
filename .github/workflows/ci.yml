@@ -25,7 +25,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U clinic_user -d ClinicManagementDb"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -38,6 +38,11 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+
+      - name: Prepare API configuration files
+        run: |
+          cp src/ClinicManagementSystem.API/appsettings.template.json src/ClinicManagementSystem.API/appsettings.json
+          cp src/ClinicManagementSystem.API/appsettings.Development.template.json src/ClinicManagementSystem.API/appsettings.Development.json
 
       - name: Restore dependencies
         run: dotnet restore ClinicManagementSystem.slnx
@@ -54,6 +59,9 @@ jobs:
       - name: Run Integration Tests
         env:
           ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=ClinicManagementDb;Username=clinic_user;Password=clinic_password_123!"
+          Jwt__Key: "CI_Pipeline_Test_Secret_Key_At_Least_32_Chars_Long!"
+          Jwt__Issuer: "ClinicManagementSystem.API"
+          Jwt__Audience: "ClinicManagementSystem.Client"
         run: >
           dotnet test tests/ClinicManagementSystem.IntegrationTests/ClinicManagementSystem.IntegrationTests.csproj
           -c Release --no-build
