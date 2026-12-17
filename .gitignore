@@ -52,6 +52,8 @@ _ReSharper*/
 # General Editors & Backups
 *.swp
 *.*~
+~$*.docx
+~$*.xlsx
 .history/
 *.orig
 
