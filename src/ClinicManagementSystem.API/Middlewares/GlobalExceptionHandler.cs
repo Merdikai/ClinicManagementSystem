@@ -27,6 +27,11 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
                 "Not Found",
                 notFound.Message
             ),
+            KeyNotFoundException keyNotFound => (
+                StatusCodes.Status404NotFound,
+                "Not Found",
+                keyNotFound.Message
+            ),
             SecurityAlertException secAlert => (
                 StatusCodes.Status401Unauthorized,
                 "Security Alert",

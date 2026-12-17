@@ -90,7 +90,7 @@ public class GeneratePrescriptionInvoiceCommandHandler : IRequestHandler<Generat
         var invoice = new Invoice
         {
             Id = Guid.NewGuid(),
-            InvoiceNumber = $"INV-RX-{DateTime.UtcNow:yyyyMMdd}-{new Random().Next(1000, 9999)}",
+            InvoiceNumber = $"INV-RX-{DateTime.UtcNow:yyMMdd}-{Random.Shared.Next(1000, 9999)}",
             PatientId = patient.Id,
             IssueDate = DateTime.UtcNow,
             DueDate = DateTime.UtcNow.AddDays(15),

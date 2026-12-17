@@ -34,6 +34,9 @@ public class EmrAccessController : ControllerBase
     [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
     public async Task<IActionResult> LogAccess([FromBody] LogEmrAccessDto dto)
     {
+        if (dto.PatientId == Guid.Empty)
+            return BadRequest(new ProblemDetails { Title = "Invalid Request", Detail = "A valid PatientId is required." });
+
         var id = await _sender.Send(new LogEmrAccessCommand(dto));
         return Ok(new { id, message = "EMR chart access successfully logged." });
     }

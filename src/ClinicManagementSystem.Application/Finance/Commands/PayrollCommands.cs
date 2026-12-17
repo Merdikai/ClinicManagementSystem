@@ -28,6 +28,11 @@ public class GenerateMonthlyPayrollCommandHandler : IRequestHandler<GenerateMont
 
     public async Task<Result<List<PayrollRecordDto>>> Handle(GenerateMonthlyPayrollCommand request, CancellationToken cancellationToken)
     {
+        if (request.PeriodMonth is < 1 or > 12 || request.PeriodYear is < 2000 or > 2100)
+        {
+            return Result<List<PayrollRecordDto>>.Failure("Invalid payroll period month (1-12) or year (2000-2100).", "invalid_payroll_period");
+        }
+
         // Check if payroll records already exist for this period
         var existing = await _context.PayrollRecords
             .Where(p => p.PeriodMonth == request.PeriodMonth && p.PeriodYear == request.PeriodYear)

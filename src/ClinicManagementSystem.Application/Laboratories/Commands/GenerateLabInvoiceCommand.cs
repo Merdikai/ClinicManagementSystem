@@ -103,7 +103,7 @@ public class GenerateLabInvoiceCommandHandler : IRequestHandler<GenerateLabInvoi
         var invoice = new Invoice
         {
             Id = Guid.NewGuid(),
-            InvoiceNumber = $"INV-LAB-{DateTime.UtcNow:yyyyMMdd}-{new Random().Next(1000, 9999)}",
+            InvoiceNumber = $"INV-LAB-{DateTime.UtcNow:yyMMdd}-{Random.Shared.Next(1000, 9999)}",
             PatientId = patient.Id,
             AppointmentId = order.AppointmentId,
             IssueDate = DateTime.UtcNow,
